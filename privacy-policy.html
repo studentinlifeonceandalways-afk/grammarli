@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grammarli - Privacy Policy</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #3c4043;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 48px 56px;
+    }
+    
+    /* ===== HEADER ===== */
+    .header {
+      border-bottom: 2px solid #e8eaed;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .logo {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a73e8;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .logo span { color: #ea4335; }
+    .logo:hover { opacity: 0.8; }
+    
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-meta .last-updated {
+      color: #5f6368;
+      font-size: 14px;
+    }
+    .header-meta .version {
+      color: #9aa0a6;
+      font-size: 13px;
+      background: #f1f3f4;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+    
+    /* ===== TYPOGRAPHY ===== */
+    h1 {
+      font-size: 28px;
+      color: #1a73e8;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 20px;
+      color: #1a73e8;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e8eaed;
+    }
+    h3 {
+      font-size: 16px;
+      color: #3c4043;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    p {
+      margin-bottom: 16px;
+      color: #3c4043;
+    }
+    ul, ol {
+      margin: 12px 0 20px 24px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    
+    /* ===== LINKS ===== */
+    a {
+      color: #1a73e8;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    
+    /* ===== HIGHLIGHT BOXES ===== */
+    .highlight-box {
+      background: #f8f9fa;
+      border-left: 4px solid #1a73e8;
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .highlight-box.warning {
+      border-left-color: #ea4335;
+      background: #fce4ec;
+    }
+    .highlight-box.success {
+      border-left-color: #34a853;
+      background: #e8f5e9;
+    }
+    .highlight-box.info {
+      border-left-color: #1a73e8;
+      background: #e3f2fd;
+    }
+    
+    .highlight-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    
+    /* ===== TABLE ===== */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px 0;
+      font-size: 14px;
+    }
+    .data-table th {
+      background: #f1f3f4;
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 600;
+      color: #1a73e8;
+      border-bottom: 2px solid #dadce0;
+    }
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e8eaed;
+    }
+    .data-table tr:hover {
+      background: #f8f9fa;
+    }
+    
+    /* ===== BADGE ===== */
+    .badge {
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.green { background: #e8f5e9; color: #2e7d32; }
+    .badge.red { background: #fce4ec; color: #c62828; }
+    .badge.blue { background: #e3f2fd; color: #0d47a1; }
+    .badge.orange { background: #fff3e0; color: #e65100; }
+    
+    /* ===== FOOTER ===== */
+    .footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 2px solid #e8eaed;
+      text-align: center;
+      font-size: 13px;
+      color: #9aa0a6;
+    }
+    .footer a {
+      color: #1a73e8;
+    }
+    .footer .links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 20px;
+      }
+      .header-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .data-table {
+        font-size: 13px;
+      }
+      .data-table th,
+      .data-table td {
+        padding: 8px 10px;
+      }
+      ul, ol {
+        margin-left: 16px;
+      }
+    }
+    
+    /* ===== PRINT ===== */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        padding: 20px;
+      }
+      .footer .links a {
+        color: #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <a href="#" class="logo">Grammar<span>li</span></a>
+    <div class="header-meta">
+      <span class="last-updated">📅 Last Updated: June 30, 2026</span>
+      <span class="version">Version 1.0.0</span>
+    </div>
+  </div>
+
+  <!-- ===== TITLE ===== -->
+  <h1>🔒 Privacy Policy</h1>
+  <p style="font-size: 16px; color: #5f6368; margin-bottom: 24px;">
+    Grammarli is committed to protecting your privacy. We believe in 
+    <strong>complete transparency</strong> and <strong>data ownership</strong>.
+  </p>
+
+  <!-- ===== QUICK SUMMARY ===== -->
+  <div class="highlight-box success">
+    <strong>✅ TL;DR — The Short Version</strong>
+    <p style="margin-bottom: 0;">
+      Grammarli <strong>does not collect, store, or transmit</strong> any of your data 
+      except to Google's Gemini API when you request a grammar check. Your API key 
+      is stored <strong>locally in your browser</strong> and never leaves your device. 
+      No analytics, no tracking, no third-party sharing. Period.
+    </p>
+  </div>
+
+  <!-- ===== SECTION 1 ===== -->
+  <h2>1. Data Collection</h2>
+  <p>
+    Grammarli <strong>does not collect</strong> any personal information, usage data, 
+    or analytics. Everything you do with the extension stays on your device.
+  </p>
+
+  <h3>What We DON'T Collect:</h3>
+  <ul>
+    <li>❌ <strong>No personal information</strong> — name, email, location, IP address</li>
+    <li>❌ <strong>No usage analytics</strong> — how you use the extension</li>
+    <li>❌ <strong>No tracking</strong> — no cookies, no fingerprinting</li>
+    <li>❌ <strong>No crash reports</strong> — unless you manually send them</li>
+    <li>❌ <strong>No third-party sharing</strong> — we don't sell or share anything</li>
+  </ul>
+
+  <div class="highlight-box info">
+    <strong>📊 The Only Data That Exists</strong>
+    <p style="margin-bottom: 0;">
+      <strong>Local counters</strong> — Request and token counts are stored locally 
+      to help you track your daily usage. This data <strong>never</strong> leaves 
+      your browser and is <strong>not</strong> sent anywhere.
+    </p>
+  </div>
+
+  <!-- ===== SECTION 2 ===== -->
+  <h2>2. What Data Is Stored</h2>
+  
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Data Type</th>
+        <th>Storage Location</th>
+        <th>Purpose</th>
+        <th>Shared?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gemini API Key</strong></td>
+        <td><span class="badge blue">Local Storage</span></td>
+        <td>To authenticate with Google's Gemini API</td>
+        <td><span class="badge green">❌ Never</span></td>
+      </tr>
+      <tr>
+        <td><strong>Text for Grammar Check</strong></td>
+        <td><span class="badge blue">Temporary (RAM)</span></td>
+        <td>Sent to Gemini API for correction</td>
+        <td><span class="badge orange">⚠️ Only to Gemini API</span></td>
+      </tr>
+      <tr>
+        <td><strong>Request Counter</strong></td>
+        <td><span class="badge blue">Local Storage</span></td>
+        <td>Track daily API usage limit</td>
+        <td><span class="badge green">❌ Never</span></td>
+      </tr>
+      <tr>
+        <td><strong>Token Counter</strong></td>
+        <td><span class="badge blue">Local Storage</span></td>
+        <td>Track token usage for quota management</td>
+        <td><span class="badge green">❌ Never</span></td>
+      </tr>
+      <tr>
+        <td><strong>Selected Text (Context Menu)</strong></td>
+        <td><span class="badge blue">Temporary (Local Storage)</span></td>
+        <td>Pass text from right-click to side panel</td>
+        <td><span class="badge green">❌ Never</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===== SECTION 3 ===== -->
+  <h2>3. How Your Data Is Used</h2>
+
+  <h3>🔑 Gemini API Key</h3>
+  <p>
+    Your API key is stored locally in <code>chrome.storage.local</code> and is used 
+    <strong>only</strong> to authenticate with Google's Gemini API. It is 
+    <strong>never</strong> transmitted anywhere except directly to Google's API 
+    endpoints (<code>generativelanguage.googleapis.com</code>).
+  </p>
+
+  <h3>📝 Text for Grammar Checking</h3>
+  <p>
+    When you request a grammar check, your text is sent to Google's Gemini API 
+    for processing. The text is <strong>not</strong> stored by Grammarli, and 
+    Google's Gemini API <a href="https://ai.google.dev/gemini-api/terms" target="_blank">
+    does not use your data for training</a> (under their standard terms).
+  </p>
+
+  <div class="highlight-box warning">
+    <strong>⚠️ Important Note About Gemini API</strong>
+    <p style="margin-bottom: 0;">
+      Grammarli is a client-side application. When you use the extension, your text 
+      goes <strong>directly from your browser to Google's Gemini API</strong>. 
+      Grammarli does not host, proxy, or store your text on any intermediate server.
+      Please review 
+      <a href="https://ai.google.dev/gemini-api/terms" target="_blank">Google's Gemini API Terms</a> 
+      for their data handling practices.
+    </p>
+  </div>
+
+  <h3>📊 Usage Counters</h3>
+  <p>
+    Request and token counters are stored locally to help you track your daily usage 
+    against the free tier limits (1,500 requests/day, 1,048,576 tokens/day). 
+    These counters <strong>never</strong> leave your browser.
+  </p>
+
+  <!-- ===== SECTION 4 ===== -->
+  <h2>4. Data Sharing</h2>
+  <p>
+    Grammarli <strong>does not share</strong> any data with third parties. 
+    The only external communication is with Google's Gemini API, which occurs 
+    solely when you actively request a grammar check.
+  </p>
+
+  <ul>
+    <li>
+      <strong>✅ No third-party analytics</strong> — no Google Analytics, no Amplitude, no Mixpanel
+    </li>
+    <li>
+      <strong>✅ No advertising</strong> — no ad networks, no tracking pixels
+    </li>
+    <li>
+      <strong>✅ No data brokers</strong> — we don't sell or trade any information
+    </li>
+    <li>
+      <strong>✅ No partners</strong> — Grammarli operates independently
+    </li>
+  </ul>
+
+  <!-- ===== SECTION 5 ===== -->
+  <h2>5. Data Retention</h2>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Data Type</th>
+        <th>Retention Period</th>
+        <th>How to Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>API Key</td>
+        <td>Until manually deleted</td>
+        <td>Delete via Settings page</td>
+      </tr>
+      <tr>
+        <td>Request Counter</td>
+        <td>Resets daily at midnight</td>
+        <td>Auto-resets or via "Reset counters" button</td>
+      </tr>
+      <tr>
+        <td>Token Counter</td>
+        <td>Resets daily at midnight</td>
+        <td>Auto-resets or via "Reset counters" button</td>
+      </tr>
+      <tr>
+        <td>Selected Text</td>
+        <td>Deleted immediately after use</td>
+        <td>Auto-deleted when side panel opens</td>
+      </tr>
+      <tr>
+        <td>All Extension Data</td>
+        <td>Until extension is uninstalled</td>
+        <td>Uninstall the extension from Chrome</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===== SECTION 6 ===== -->
+  <h2>6. Security</h2>
+  <p>
+    While Grammarli takes privacy seriously, please note:
+  </p>
+  
+  <ul>
+    <li>
+      <strong>🔐 Local storage:</strong> Your API key is stored in 
+      <code>chrome.storage.local</code>, which is <strong>not</strong> encrypted 
+      by default. This is a browser limitation. Consider this when using the 
+      extension on shared devices.
+    </li>
+    <li>
+      <strong>🔑 API key protection:</strong> We recommend using a dedicated API key 
+      for Grammarli and rotating it periodically.
+    </li>
+    <li>
+      <strong>🌐 HTTPS:</strong> All communication with Gemini API uses HTTPS 
+      encryption.
+    </li>
+    <li>
+      <strong>💻 Client-side only:</strong> All processing happens on your device. 
+      No data is ever sent to Grammarli servers (because there are none!).
+    </li>
+  </ul>
+
+  <div class="highlight-box info">
+    <strong>🛡️ Your Data, Your Control</strong>
+    <p style="margin-bottom: 0;">
+      Since all data is stored locally, you have <strong>full control</strong> over 
+      your information. You can delete everything by uninstalling the extension or 
+      clearing your browser data.
+    </p>
+  </div>
+
+  <!-- ===== SECTION 7 ===== -->
+  <h2>7. Your Rights</h2>
+  <p>
+    Under GDPR, CCPA, and other privacy regulations, you have the right to:
+  </p>
+  
+  <ul>
+    <li>
+      <strong>👁️ Right to access</strong> — View your stored data (open Settings page)
+    </li>
+    <li>
+      <strong>🗑️ Right to deletion</strong> — Delete your API key and counters (Settings page)
+    </li>
+    <li>
+      <strong>📋 Right to data portability</strong> — Not applicable (no data to export)
+    </li>
+    <li>
+      <strong>🚫 Right to opt-out</strong> — Uninstall the extension at any time
+    </li>
+  </ul>
+
+  <!-- ===== SECTION 8 ===== -->
+  <h2>8. Children's Privacy</h2>
+  <p>
+    Grammarli does not knowingly collect any personal information from children 
+    under 13. The extension is not directed at children, and we do not target 
+    or market to children.
+  </p>
+
+  <!-- ===== SECTION 9 ===== -->
+  <h2>9. Changes to This Policy</h2>
+  <p>
+    We may update this Privacy Policy from time to time. We will notify you of 
+    any changes by posting the new Privacy Policy on this page and updating the 
+    "Last Updated" date. We encourage you to review this policy periodically.
+  </p>
+  
+  <div class="highlight-box">
+    <strong>📢 Version History</strong>
+    <ul style="margin: 8px 0 0 20px;">
+      <li><strong>Version 1.0.0</strong> — June 30, 2026 — Initial privacy policy</li>
+    </ul>
+  </div>
+
+  <!-- ===== SECTION 10 ===== -->
+  <h2>10. Contact</h2>
+  <p>
+    If you have any questions, concerns, or requests regarding this privacy policy 
+    or Grammarli in general, you can reach out through:
+  </p>
+  
+  <ul>
+    <li>
+      📧 <strong>Email:</strong> <a href="mailto:privacy@grammarli.com">privacy@grammarli.com</a>
+    </li>
+    <li>
+      🐛 <strong>Issues:</strong> <a href="#" target="_blank">GitHub Issues</a>
+    </li>
+  </ul>
+
+  <!-- ===== SECTION 11 ===== -->
+  <h2>11. Consent</h2>
+  <p>
+    By using Grammarli, you consent to this Privacy Policy and agree to its terms.
+    If you do not agree with this policy, please uninstall the extension.
+  </p>
+
+  <!-- ===== SECTION 12 ===== -->
+  <h2>12. Open Source</h2>
+  <p>
+    Grammarli is open source software. You can review the entire codebase on 
+    <a href="#" target="_blank">GitHub</a> to verify exactly what the extension does.
+  </p>
+
+  <div class="highlight-box success">
+    <strong>🔍 Full Transparency</strong>
+    <p style="margin-bottom: 0;">
+      Every line of code is publicly available for audit. No hidden trackers, 
+      no telemetry, no secrets. What you see is what you get.
+    </p>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <div class="links">
+      <a href="#">🏠 Home</a>
+      <a href="#">⚙️ Settings</a>
+      <a href="#">📖 Documentation</a>
+      <a href="https://github.com" target="_blank">🐙 GitHub</a>
+    </div>
+    <p>
+      &copy; 2026 Grammarli. Made with ❤️ for privacy and open source.
+      <br />
+      Your API key stays in your browser. No data is stored anywhere else.
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
