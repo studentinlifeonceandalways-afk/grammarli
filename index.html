@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grammarli - AI Grammar Checker</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f8f9fa;
+      color: #3c4043;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e8eaed;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #ea4335;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #5f6368;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    .btn-primary-small {
+      background: #1a73e8;
+      color: #ffffff !important;
+      padding: 8px 20px;
+      border-radius: 24px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-primary-small:hover {
+      background: #1557b0 !important;
+      text-decoration: none !important;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 80px 0 64px 0;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+      text-align: center;
+      border-bottom: 1px solid #e8eaed;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      color: #1a73e8;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: #ea4335;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #5f6368;
+      max-width: 640px;
+      margin: 0 auto 32px auto;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 40px;
+      font-size: 18px;
+      font-weight: 600;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-hero-primary {
+      background: #1a73e8;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+    }
+
+    .btn-hero-primary:hover {
+      background: #1557b0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+      text-decoration: none;
+    }
+
+    .btn-hero-secondary {
+      background: #ffffff;
+      color: #1a73e8;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-hero-secondary:hover {
+      background: #f1f3f4;
+      text-decoration: none;
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      padding: 64px 0;
+      background: #ffffff;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a73e8;
+      margin-bottom: 48px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .feature-card {
+      background: #f8f9fa;
+      padding: 32px 24px;
+      border-radius: 12px;
+      border: 1px solid #e8eaed;
+      transition: box-shadow 0.25s, transform 0.2s;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a73e8;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: #5f6368;
+      margin-bottom: 0;
+    }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-it-works {
+      padding: 64px 0;
+      background: #f8f9fa;
+      border-top: 1px solid #e8eaed;
+    }
+
+    .how-it-works h2 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a73e8;
+      margin-bottom: 48px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      counter-reset: step-counter;
+    }
+
+    .step {
+      background: #ffffff;
+      padding: 32px 24px 24px 24px;
+      border-radius: 12px;
+      border: 1px solid #e8eaed;
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a73e8;
+      background: #e3f2fd;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #3c4043;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 0;
+    }
+
+    /* ===== PRIVACY PROMISE ===== */
+    .privacy-promise {
+      padding: 64px 0;
+      background: #ffffff;
+      border-top: 1px solid #e8eaed;
+    }
+
+    .privacy-promise .container {
+      max-width: 820px;
+    }
+
+    .privacy-promise h2 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a73e8;
+      margin-bottom: 16px;
+    }
+
+    .privacy-promise .subtitle {
+      text-align: center;
+      font-size: 18px;
+      color: #5f6368;
+      margin-bottom: 32px;
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .promise-item {
+      background: #f8f9fa;
+      padding: 20px 16px;
+      border-radius: 8px;
+      border-left: 4px solid #34a853;
+      text-align: center;
+    }
+
+    .promise-item .icon {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .promise-item strong {
+      display: block;
+      font-size: 15px;
+      color: #1a73e8;
+    }
+
+    .promise-item p {
+      font-size: 13px;
+      color: #5f6368;
+      margin-bottom: 0;
+    }
+
+    .privacy-cta {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .privacy-cta a {
+      font-weight: 500;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid #e8eaed;
+      padding: 40px 0 32px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      color: #5f6368;
+    }
+
+    .footer-links a:hover {
+      color: #1a73e8;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: #9aa0a6;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 48px 0 40px 0;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .btn-hero {
+        padding: 12px 28px;
+        font-size: 16px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .promise-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 16px;
+        font-size: 14px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .promise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Grammar<span>li</span></a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="https://studentinlifeonceandalways-afk.github.io/grammarli/privacy-policy.html" target="_blank">Privacy</a>
+        <a href="#" class="btn-primary-small">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <h1>Fix Grammar with <span>Your</span> AI Key</h1>
+      <p>
+        Grammarli is a private, free Chrome extension that uses your own Gemini API key.
+        No data collection, no tracking, no servers — just your text and Google's AI.
+      </p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-hero btn-hero-primary">Add to Chrome — It's Free</a>
+        <a href="#features" class="btn-hero btn-hero-secondary">Learn More ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2>✨ Why Grammarli?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🔑</span>
+          <h3>Your API Key</h3>
+          <p>Use your own free Gemini API key. No subscriptions, no hidden fees. You control your data.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🛡️</span>
+          <h3>100% Private</h3>
+          <p>No data collection, no analytics, no tracking. Your text goes directly from your browser to Google's API.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Quick & Easy</h3>
+          <p>Select text, right-click, and fix grammar instantly. Or paste into the side panel for larger documents.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📊</span>
+          <h3>Track Your Usage</h3>
+          <p>Built-in counters for daily requests and tokens. Stay within the free tier limits effortlessly.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🧠</span>
+          <h3>Smart AI Models</h3>
+          <p>Automatically uses the best available Gemini model. Fallback support for multiple models.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🔓</span>
+          <h3>Open Source</h3>
+          <p>Fully auditable code on GitHub. No secrets, no hidden trackers — just honest software.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <h2>🚀 Get Started in 3 Steps</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Get API Key</h3>
+          <p>Get your free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a>.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Install & Save</h3>
+          <p>Install the Grammarli extension and save your API key in the Settings page.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Start Checking</h3>
+          <p>Select any text, right-click → "Fix Grammar with Grammarli", or open the side panel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIVACY PROMISE ===== -->
+  <section class="privacy-promise">
+    <div class="container">
+      <h2>🔒 Your Privacy, Guaranteed</h2>
+      <p class="subtitle">
+        We designed Grammarli with privacy-first principles. Here's what that means for you.
+      </p>
+      <div class="promise-grid">
+        <div class="promise-item">
+          <span class="icon">🚫</span>
+          <strong>No Data Collection</strong>
+          <p>Zero analytics, zero tracking, zero personal data collected.</p>
+        </div>
+        <div class="promise-item">
+          <span class="icon">💻</span>
+          <strong>Local Storage Only</strong>
+          <p>Your API key and counters are stored only in your browser, never on our servers.</p>
+        </div>
+        <div class="promise-item">
+          <span class="icon">🤝</span>
+          <strong>No Third Parties</strong>
+          <p>No data brokers, no ad networks, no partners. We don't sell or share anything.</p>
+        </div>
+        <div class="promise-item">
+          <span class="icon">🔍</span>
+          <strong>Open Source</strong>
+          <p>Every line of code is public for you to audit. Complete transparency.</p>
+        </div>
+      </div>
+      <div class="privacy-cta">
+        <p>Read our full <a href="https://studentinlifeonceandalways-afk.github.io/grammarli/privacy-policy.html" target="_blank">Privacy Policy →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">GitHub</a>
+        <a href="https://studentinlifeonceandalways-afk.github.io/grammarli/privacy-policy.html" target="_blank">Privacy Policy</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 Grammarli. Made with ❤️ for privacy and open source.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
